@@ -4167,7 +4167,7 @@
             {
               "id": "cat-275",
               "name": "J",
-              "collapsed": true,
+              "collapsed": false,
               "videos": [],
               "children": [
                 {
@@ -4275,13 +4275,13 @@
             {
               "id": "cat-132",
               "name": "N",
-              "collapsed": false,
+              "collapsed": true,
               "videos": [],
               "children": [
                 {
                   "id": "cat-131",
                   "name": "Nothing But Thieves",
-                  "collapsed": false,
+                  "collapsed": true,
                   "videos": [
                     {
                       "videoId": "v78PSm1R7bg",
