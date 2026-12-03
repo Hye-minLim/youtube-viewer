@@ -24,13 +24,13 @@
     {
       "id": "cat-305",
       "name": "Movie",
-      "collapsed": true,
+      "collapsed": false,
       "videos": [],
       "children": [
         {
           "id": "cat-340",
           "name": "Foreign",
-          "collapsed": true,
+          "collapsed": false,
           "videos": [
             {
               "videoId": "r-5ev7fpk9E",
