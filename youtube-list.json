@@ -4115,7 +4115,7 @@
             {
               "id": "cat-110",
               "name": "G",
-              "collapsed": true,
+              "collapsed": false,
               "videos": [],
               "children": [
                 {
@@ -4167,7 +4167,7 @@
             {
               "id": "cat-275",
               "name": "J",
-              "collapsed": false,
+              "collapsed": true,
               "videos": [],
               "children": [
                 {
