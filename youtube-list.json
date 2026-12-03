@@ -1,5 +1,5 @@
 {
-  "categoryIdSeq": 358,
+  "categoryIdSeq": 360,
   "categories": [
     {
       "id": "cat-356",
@@ -19,6 +19,20 @@
           "title": "명랑하게 살아라 어차피 사람은 다 죽는다 #shorts #동기부여 #성공 #인생 #목표 #행복 #자존감 #글귀 #책 #인간관계 #도전 #마인드셋 #명언 #조언"
         }
       ],
+      "children": []
+    },
+    {
+      "id": "cat-359",
+      "name": "오",
+      "collapsed": false,
+      "videos": [],
+      "children": []
+    },
+    {
+      "id": "cat-358",
+      "name": "판타스틱듀오",
+      "collapsed": false,
+      "videos": [],
       "children": []
     },
     {
