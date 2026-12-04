@@ -3994,7 +3994,7 @@
         {
           "id": "cat-108",
           "name": "POP",
-          "collapsed": true,
+          "collapsed": false,
           "videos": [],
           "children": [
             {
@@ -4199,7 +4199,7 @@
             {
               "id": "cat-195",
               "name": "L",
-              "collapsed": true,
+              "collapsed": false,
               "videos": [],
               "children": [
                 {
