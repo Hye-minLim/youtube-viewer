@@ -708,14 +708,14 @@
                     {
                       "id": "cat-247",
                       "name": "Beethoven",
-                      "collapsed": true,
+                      "collapsed": false,
                       "videos": [],
                       "children": []
                     },
                     {
                       "id": "cat-245",
                       "name": "Chopin",
-                      "collapsed": false,
+                      "collapsed": true,
                       "videos": [
                         {
                           "videoId": "9E6b3swbnWg",
