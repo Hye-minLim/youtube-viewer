@@ -594,13 +594,13 @@
         {
           "id": "cat-240",
           "name": "Classical",
-          "collapsed": true,
+          "collapsed": false,
           "videos": [],
           "children": [
             {
               "id": "cat-281",
               "name": "Cello",
-              "collapsed": true,
+              "collapsed": false,
               "videos": [],
               "children": [
                 {
@@ -763,7 +763,7 @@
         {
           "id": "cat-308",
           "name": "J-POP",
-          "collapsed": false,
+          "collapsed": true,
           "videos": [],
           "children": [
             {
