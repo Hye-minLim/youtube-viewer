@@ -3877,7 +3877,7 @@
             {
               "id": "cat-251",
               "name": "Piano",
-              "collapsed": false,
+              "collapsed": true,
               "videos": [],
               "children": [
                 {
@@ -4799,7 +4799,7 @@
     {
       "id": "cat-310",
       "name": "Tennis",
-      "collapsed": false,
+      "collapsed": true,
       "videos": [],
       "children": [
         {
