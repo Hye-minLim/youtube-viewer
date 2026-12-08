@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>유튜브 목록 뷰어 v2.0</title>
+<title>유튜브 목록 뷰어 v2.1</title>
 <style>
   * { box-sizing: border-box; }
   html, body {
@@ -351,7 +351,7 @@
   <!-- 왼쪽: 유튜브 주소 목록 (트리) -->
   <div class="list-pane">
     <div class="list-scroll">
-    <h2>유튜브 목록 v2.0
+    <h2>유튜브 목록 v2.1
       <span>
         <button class="settings-btn" id="homeBtn" title="홈" aria-label="홈">⌂</button>
         <button class="settings-btn" id="settingsBtn" title="설정" aria-label="설정" aria-expanded="false">⚙</button>
@@ -1104,7 +1104,11 @@
     }
   }
 
-  async function performGithubSave(silent, isRetry) {
+  // 마지막으로 확인한 GitHub 파일 sha (저장·불러오기 응답에서 갱신)
+  let ghLastSha = null;
+
+  async function performGithubSave(silent, retryCount) {
+    retryCount = retryCount || 0;
     const cfg = saveGhConfig();
     if (!cfg.token || !cfg.owner || !cfg.repo) {
       if (!silent) showGhError('토큰, 계정명, 저장소 이름을 모두 입력하세요.');
@@ -1120,12 +1124,16 @@
     const apiUrl = 'https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + GH_FILE_PATH;
     try {
       let sha = null;
+      // cache: 'no-store' → 브라우저 캐시(최대 60초)의 옛 sha를 쓰지 않도록
       const getRes = await fetchWithRetry(apiUrl, {
+        cache: 'no-store',
         headers: { Authorization: 'token ' + cfg.token, Accept: 'application/vnd.github+json' }
       });
       if (getRes.ok) {
         const getData = await getRes.json();
         sha = getData.sha;
+        // 첫 시도에서는 직전 저장으로 알고 있는 최신 sha를 우선 사용
+        if (retryCount === 0 && ghLastSha) sha = ghLastSha;
       } else if (getRes.status !== 404) {
         const errData = await getRes.json().catch(function () { return {}; });
         throw new Error(errData.message || ('GET 실패: ' + getRes.status));
@@ -1148,11 +1156,16 @@
       });
       if (!putRes.ok) {
         const errData = await putRes.json().catch(function () { return {}; });
-        if (putRes.status === 409 && !isRetry) {
-          return performGithubSave(silent, true);
+        // sha 불일치(다른 기기에서 저장 등) → 최신 sha를 다시 받아 최대 3번 재시도
+        if ((putRes.status === 409 || putRes.status === 422) && retryCount < 3) {
+          ghLastSha = null;
+          await new Promise(function (r) { setTimeout(r, 1000 * (retryCount + 1)); });
+          return performGithubSave(silent, retryCount + 1);
         }
         throw new Error(errData.message || ('저장 실패: ' + putRes.status));
       }
+      const putData = await putRes.json().catch(function () { return {}; });
+      if (putData.content && putData.content.sha) ghLastSha = putData.content.sha;
       if (!silent) alert('GitHub에 저장했습니다.');
     } catch (err) {
       showGhError('GitHub 저장 오류: ' + ghErrorText(err));
@@ -1179,6 +1192,7 @@
     const apiUrl = 'https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + GH_FILE_PATH;
     try {
       const res = await fetchWithRetry(apiUrl, {
+        cache: 'no-store',
         headers: { Authorization: 'token ' + cfg.token, Accept: 'application/vnd.github+json' }
       });
       if (!res.ok) {
@@ -1186,6 +1200,7 @@
         throw new Error(errData.message || ('불러오기 실패: ' + res.status));
       }
       const fileData = await res.json();
+      ghLastSha = fileData.sha || null;
       const jsonStr = base64ToUtf8(fileData.content.replace(/\n/g, ''));
       const data = JSON.parse(jsonStr);
       if (!data || !Array.isArray(data.categories)) {
