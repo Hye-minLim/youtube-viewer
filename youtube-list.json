@@ -2,18 +2,6 @@
   "categoryIdSeq": 360,
   "categories": [
     {
-      "id": "cat-358",
-      "name": "판타스틱듀오",
-      "collapsed": false,
-      "videos": [
-        {
-          "videoId": "ZPrJEDYmP_k",
-          "title": "백지영·왕엄마, 두 여자의 감성 폭격 ‘잊지 말아요’ 《Fantastic Duo 2》 판타스틱 듀오 2 EP24"
-        }
-      ],
-      "children": []
-    },
-    {
       "id": "cat-305",
       "name": "Movie",
       "collapsed": true,
@@ -4411,7 +4399,7 @@
             {
               "id": "cat-136",
               "name": "예능",
-              "collapsed": true,
+              "collapsed": false,
               "videos": [],
               "children": [
                 {
@@ -4464,6 +4452,18 @@
                       "children": []
                     }
                   ]
+                },
+                {
+                  "id": "cat-358",
+                  "name": "판타스틱듀오",
+                  "collapsed": false,
+                  "videos": [
+                    {
+                      "videoId": "ZPrJEDYmP_k",
+                      "title": "백지영·왕엄마, 두 여자의 감성 폭격 ‘잊지 말아요’ 《Fantastic Duo 2》 판타스틱 듀오 2 EP24"
+                    }
+                  ],
+                  "children": []
                 },
                 {
                   "id": "cat-114",
