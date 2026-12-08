@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>유튜브 목록 뷰어 v2.1</title>
+<title>유튜브 목록 뷰어 v2.2</title>
 <style>
   * { box-sizing: border-box; }
   html, body {
@@ -351,7 +351,7 @@
   <!-- 왼쪽: 유튜브 주소 목록 (트리) -->
   <div class="list-pane">
     <div class="list-scroll">
-    <h2>유튜브 목록 v2.1
+    <h2>유튜브 목록 v2.2
       <span>
         <button class="settings-btn" id="homeBtn" title="홈" aria-label="홈">⌂</button>
         <button class="settings-btn" id="settingsBtn" title="설정" aria-label="설정" aria-expanded="false">⚙</button>
@@ -1250,6 +1250,7 @@
   // 재생 횟수는 GitHub 커밋이 늘지 않도록 이 기기 브라우저에만 저장
   const PLAYS_KEY = 'youtubeViewerPlays';
   const HOME_ROW_MAX = 12;
+  const RECENT_MAX = 10; // 최근 추가한 곡 (추가 시각 addedAt은 json에 저장 → 모든 기기 공통)
   const homeView = document.getElementById('homeView');
   const playerWrap = document.getElementById('playerWrap');
   const homeBackBtn = document.getElementById('homeBackBtn');
@@ -1341,7 +1342,7 @@
     const recent = videos
       .filter(function (v) { return v.addedAt > 0; })
       .sort(function (a, b) { return b.addedAt - a.addedAt; })
-      .slice(0, HOME_ROW_MAX);
+      .slice(0, RECENT_MAX);
     fillRow(document.getElementById('recentAddedRow'), recent,
       function (v) { return new Date(v.addedAt).toLocaleDateString('ko-KR') + ' 추가 · ' + v.category; },
       '이제부터 새로 추가하는 곡이 여기에 표시됩니다.');
