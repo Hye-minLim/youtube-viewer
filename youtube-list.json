@@ -3605,14 +3605,14 @@
                 {
                   "id": "cat-253",
                   "name": "Enya",
-                  "collapsed": true,
+                  "collapsed": false,
                   "videos": [],
                   "children": []
                 },
                 {
                   "id": "cat-255",
                   "name": "Kitaro",
-                  "collapsed": false,
+                  "collapsed": true,
                   "videos": [],
                   "children": []
                 }
