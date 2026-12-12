@@ -5,7 +5,13 @@
       "id": "cat-360",
       "name": "Céline Dion",
       "collapsed": false,
-      "videos": [],
+      "videos": [
+        {
+          "videoId": "z8G-R8bkuUI",
+          "title": "Celine Dion - The First Time Ever I Saw Your Face (High-Res Audio) Flac 24bit",
+          "addedAt": 1797089191128
+        }
+      ],
       "children": []
     },
     {
