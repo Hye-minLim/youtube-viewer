@@ -5250,7 +5250,7 @@
     {
       "id": "cat-361",
       "name": "Run",
-      "collapsed": false,
+      "collapsed": true,
       "videos": [
         {
           "videoId": "v3SSIf-i_SM",
@@ -5323,7 +5323,7 @@
     {
       "id": "cat-230",
       "name": "Study",
-      "collapsed": true,
+      "collapsed": false,
       "videos": [
         {
           "videoId": "Y4N1R33lzKU",
