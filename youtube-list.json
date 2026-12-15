@@ -934,7 +934,7 @@
         {
           "id": "cat-2",
           "name": "KPOP",
-          "collapsed": true,
+          "collapsed": false,
           "videos": [],
           "children": [
             {
@@ -977,7 +977,7 @@
                 {
                   "id": "cat-52",
                   "name": "검정치마",
-                  "collapsed": false,
+                  "collapsed": true,
                   "videos": [
                     {
                       "videoId": "fQhGgzYLM4I",
@@ -4263,7 +4263,7 @@
         {
           "id": "cat-352",
           "name": "lofi",
-          "collapsed": false,
+          "collapsed": true,
           "videos": [
             {
               "videoId": "OQmAKh8-XwY",
@@ -4911,7 +4911,7 @@
         {
           "id": "cat-137",
           "name": "VA",
-          "collapsed": false,
+          "collapsed": true,
           "videos": [],
           "children": [
             {
