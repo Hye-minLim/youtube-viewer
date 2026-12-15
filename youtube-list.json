@@ -75,13 +75,13 @@
         {
           "id": "cat-349",
           "name": "Ambient",
-          "collapsed": true,
+          "collapsed": false,
           "videos": [],
           "children": [
             {
               "id": "cat-350",
               "name": "Environmental",
-              "collapsed": true,
+              "collapsed": false,
               "videos": [
                 {
                   "videoId": "kbzJcmYf90E",
