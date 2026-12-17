@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>유튜브 목록 뷰어 v2.2</title>
+<title>유튜브 목록 뷰어 v2.3</title>
 <style>
   * { box-sizing: border-box; }
   html, body {
@@ -351,7 +351,7 @@
   <!-- 왼쪽: 유튜브 주소 목록 (트리) -->
   <div class="list-pane">
     <div class="list-scroll">
-    <h2>유튜브 목록 v2.2
+    <h2>유튜브 목록 v2.3
       <span>
         <button class="settings-btn" id="homeBtn" title="홈" aria-label="홈">⌂</button>
         <button class="settings-btn" id="settingsBtn" title="설정" aria-label="설정" aria-expanded="false">⚙</button>
@@ -1094,7 +1094,7 @@
     }
     ghSaveInProgress = true;
     try {
-      await performGithubSave(silent, false);
+      await performGithubSave(silent);
     } finally {
       ghSaveInProgress = false;
       if (ghSavePending) {
@@ -1104,11 +1104,16 @@
     }
   }
 
-  // 마지막으로 확인한 GitHub 파일 sha (저장·불러오기 응답에서 갱신)
+  // 이 기기 목록의 기준이 된 GitHub 파일 sha (불러오기·저장 성공 시에만 갱신).
+  // 이 sha로만 저장 → 그사이 다른 기기가 저장했으면 GitHub가 거부(409)하므로 옛 목록으로 덮어쓰지 않음
   let ghLastSha = null;
 
-  async function performGithubSave(silent, retryCount) {
-    retryCount = retryCount || 0;
+  function showGhConflict(msg) {
+    showGhError(msg);
+    setSettingsOpen(true);
+  }
+
+  async function performGithubSave(silent) {
     const cfg = saveGhConfig();
     if (!cfg.token || !cfg.owner || !cfg.repo) {
       if (!silent) showGhError('토큰, 계정명, 저장소 이름을 모두 입력하세요.');
@@ -1123,20 +1128,15 @@
 
     const apiUrl = 'https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + GH_FILE_PATH;
     try {
-      let sha = null;
-      // cache: 'no-store' → 브라우저 캐시(최대 60초)의 옛 sha를 쓰지 않도록
-      const getRes = await fetchWithRetry(apiUrl, {
-        cache: 'no-store',
-        headers: { Authorization: 'token ' + cfg.token, Accept: 'application/vnd.github+json' }
-      });
-      if (getRes.ok) {
-        const getData = await getRes.json();
-        sha = getData.sha;
-        // 첫 시도에서는 직전 저장으로 알고 있는 최신 sha를 우선 사용
-        if (retryCount === 0 && ghLastSha) sha = ghLastSha;
-      } else if (getRes.status !== 404) {
-        const errData = await getRes.json().catch(function () { return {}; });
-        throw new Error(errData.message || ('GET 실패: ' + getRes.status));
+      let sha = ghLastSha;
+      if (!sha) {
+        // GitHub 목록을 불러온 적이 없음 (시작 시 불러오기 실패 등) → 자동 저장은 하지 않음
+        if (silent) {
+          showGhConflict('GitHub 목록을 불러오지 못해 자동 저장을 멈췄습니다. "GitHub에서 불러오기"를 누르세요. (이 기기 목록을 올리려면 "GitHub에 저장")');
+          return;
+        }
+        sha = await fetchCurrentSha(apiUrl, cfg);
+        if (sha && !confirm('GitHub의 목록을 이 기기의 목록으로 덮어씁니다. 계속하시겠습니까?')) return;
       }
 
       const body = {
@@ -1156,11 +1156,14 @@
       });
       if (!putRes.ok) {
         const errData = await putRes.json().catch(function () { return {}; });
-        // sha 불일치(다른 기기에서 저장 등) → 최신 sha를 다시 받아 최대 3번 재시도
-        if ((putRes.status === 409 || putRes.status === 422) && retryCount < 3) {
-          ghLastSha = null;
-          await new Promise(function (r) { setTimeout(r, 1000 * (retryCount + 1)); });
-          return performGithubSave(silent, retryCount + 1);
+        // sha 불일치 = 다른 기기에서 먼저 저장함 → 덮어쓰지 않음
+        if (putRes.status === 409) {
+          if (silent || !confirm('다른 기기에서 GitHub 목록이 바뀌었습니다. 그래도 이 기기의 목록으로 덮어쓸까요?\n(취소 후 "GitHub에서 불러오기"를 누르면 최신 목록을 받습니다)')) {
+            showGhConflict('다른 기기에서 GitHub 목록이 바뀌어 저장하지 않았습니다. "GitHub에서 불러오기"를 누르세요.');
+            return;
+          }
+          ghLastSha = await fetchCurrentSha(apiUrl, cfg);
+          return performGithubSave(silent);
         }
         throw new Error(errData.message || ('저장 실패: ' + putRes.status));
       }
@@ -1170,6 +1173,18 @@
     } catch (err) {
       showGhError('GitHub 저장 오류: ' + ghErrorText(err));
     }
+  }
+
+  // GitHub 파일의 현재 sha (파일이 없으면 null). 사용자가 덮어쓰기를 확인한 경우에만 사용
+  async function fetchCurrentSha(apiUrl, cfg) {
+    const res = await fetchWithRetry(apiUrl, {
+      cache: 'no-store',
+      headers: { Authorization: 'token ' + cfg.token, Accept: 'application/vnd.github+json' }
+    });
+    if (res.status === 404) return null;
+    const data = await res.json().catch(function () { return {}; });
+    if (!res.ok) throw new Error(data.message || ('GET 실패: ' + res.status));
+    return data.sha;
   }
 
   async function githubLoad(options) {
@@ -1200,13 +1215,13 @@
         throw new Error(errData.message || ('불러오기 실패: ' + res.status));
       }
       const fileData = await res.json();
-      ghLastSha = fileData.sha || null;
       const jsonStr = base64ToUtf8(fileData.content.replace(/\n/g, ''));
       const data = JSON.parse(jsonStr);
       if (!data || !Array.isArray(data.categories)) {
         throw new Error('올바른 목록 파일이 아닙니다.');
       }
       if (confirmFirst && !confirm('현재 목록을 GitHub의 목록으로 덮어씁니다. 계속하시겠습니까?')) return false;
+      ghLastSha = fileData.sha || null; // 실제로 이 목록을 화면에 올릴 때만 기준 sha로 삼음
 
       videoTree.innerHTML = '';
       data.categories.forEach(function (cat) { buildCategoryTree(cat, videoTree); });
